@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --header-height: 78px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: oklch(97% 0.006 248);
+  color: oklch(18% 0.035 253);
+  font-family: Aptos, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  text-rendering: geometricPrecision;
+}
+
+::selection {
+  background: oklch(84% 0.16 82 / 0.55);
+}
+
+@layer components {
+  .hero-overlay {
+    background:
+      linear-gradient(90deg, oklch(18% 0.035 253 / 0.94) 0%, oklch(20% 0.055 253 / 0.88) 38%, oklch(20% 0.055 253 / 0.5) 74%, oklch(18% 0.035 253 / 0.35) 100%),
+      linear-gradient(0deg, oklch(18% 0.035 253 / 0.65), transparent 46%);
+  }
+
+  .section-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-md border px-3 py-1 text-sm font-semibold text-navy-900;
+    border-color: oklch(90% 0.105 86 / 0.7);
+    background: oklch(90% 0.105 86 / 0.2);
+  }
+
+  .field {
+    @apply w-full rounded-md border border-line bg-surface px-4 py-3 text-sm text-ink outline-none transition focus:border-solar-500;
+  }
+
+  .field:focus {
+    box-shadow: 0 0 0 4px oklch(90% 0.105 86 / 0.35);
+  }
+
+  .project-visual {
+    background:
+      linear-gradient(135deg, oklch(84% 0.16 82 / 0.9), oklch(62% 0.12 163 / 0.85)),
+      radial-gradient(circle at 78% 16%, oklch(99% 0.004 248 / 0.9), transparent 24%);
+  }
+
+  .panel-pattern {
+    background-image:
+      linear-gradient(90deg, oklch(20% 0.055 253 / 0.2) 1px, transparent 1px),
+      linear-gradient(0deg, oklch(20% 0.055 253 / 0.2) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}
